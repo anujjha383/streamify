@@ -44,6 +44,8 @@ jobs:
           cat > ~/.gradle/init.d/namespace-fix.gradle <<'EOF'
           // Legacy plugins (e.g. on_audio_query_android) predate AGP 8's
           // mandatory namespace; derive it from their manifest package.
+          // Also align each module's Kotlin jvmTarget with its Java target
+          // (on_audio_query_android compiles Java 1.8 but Kotlin defaults to 17).
           allprojects {
               afterEvaluate { project ->
                   def androidExt = project.extensions.findByName('android')
@@ -55,6 +57,12 @@ jobs:
                           if (m) pkg = m[0][1]
                       }
                       androidExt.namespace = pkg ?: "com.example.${project.name.replace('-', '_')}"
+                  }
+                  if (androidExt != null) {
+                      def target = androidExt.compileOptions.targetCompatibility.toString()
+                      project.tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+                          kotlinOptions.jvmTarget = target
+                      }
                   }
               }
           }
