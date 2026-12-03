@@ -59,9 +59,10 @@ jobs:
                       androidExt.namespace = pkg ?: "com.example.${project.name.replace('-', '_')}"
                   }
                   if (androidExt != null) {
-                      def target = androidExt.compileOptions.targetCompatibility.toString()
+                      androidExt.compileOptions.sourceCompatibility = org.gradle.api.JavaVersion.VERSION_17
+                      androidExt.compileOptions.targetCompatibility = org.gradle.api.JavaVersion.VERSION_17
                       project.tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
-                          kotlinOptions.jvmTarget = target
+                          kotlinOptions.jvmTarget = '17'
                       }
                   }
               }
