@@ -38,6 +38,28 @@ jobs:
       - name: Patch Android project (permissions, background audio service, equalizer bridge)
         run: python3 tool/patch_android.py
 
+      - name: Fix namespace for legacy plugins (on_audio_query_android predates AGP 8)
+        run: |
+          cat >> android/build.gradle <<'EOF'
+
+          // Legacy plugins (e.g. on_audio_query_android) predate AGP 8's
+          // mandatory namespace; derive it from their manifest package.
+          subprojects {
+              afterEvaluate { project ->
+                  def androidExt = project.extensions.findByName('android')
+                  if (androidExt != null && androidExt.namespace == null) {
+                      def manifestFile = project.file('src/main/AndroidManifest.xml')
+                      def pkg = null
+                      if (manifestFile.exists()) {
+                          def m = manifestFile.text =~ /package="([^"]+)"/
+                          if (m) pkg = m[0][1]
+                      }
+                      androidExt.namespace = pkg ?: "com.example.${project.name.replace('-', '_')}"
+                  }
+              }
+          }
+          EOF
+
       - name: Get dependencies
         run: flutter pub get
 
