@@ -7,6 +7,7 @@ import 'services/playlist_service.dart';
 import 'services/stats_service.dart';
 import 'services/theme_service.dart';
 import 'screens/root_screen.dart';
+import 'theme/app_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

@@ -58,7 +58,7 @@ class MiniPlayer extends StatelessWidget {
                         Text(song.artist,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
+                            style: TextStyle(
                                 color: AppColors.textSecondary, fontSize: 12)),
                       ],
                     ),

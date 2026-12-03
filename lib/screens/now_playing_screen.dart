@@ -80,7 +80,7 @@ class NowPlayingScreen extends StatelessWidget {
                                 fontWeight: FontWeight.bold)),
                         const SizedBox(height: 4),
                         Text(song.artist,
-                            style: const TextStyle(
+                            style: TextStyle(
                                 color: AppColors.textSecondary, fontSize: 16)),
                       ],
                     ),
@@ -126,10 +126,10 @@ class NowPlayingScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(_fmt(player.position),
-                        style: const TextStyle(
+                        style: TextStyle(
                             color: AppColors.textSecondary, fontSize: 12)),
                     Text(_fmt(player.duration),
-                        style: const TextStyle(
+                        style: TextStyle(
                             color: AppColors.textSecondary, fontSize: 12)),
                   ],
                 ),

@@ -122,7 +122,7 @@ class _EqualizerScreenState extends State<EqualizerScreen> {
                                 ),
                               ),
                               Text(_frequencies[i],
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                       color: AppColors.textSecondary, fontSize: 11)),
                             ],
                           ),
