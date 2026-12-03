@@ -1,0 +1,60 @@
+name: Build Streamify APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.27.0'
+          channel: 'stable'
+          cache: true
+
+      - name: Scaffold Android platform project (first run only)
+        run: |
+          if [ ! -d android ]; then
+            flutter create --platforms=android --org com.anuj --project-name streamify .
+          fi
+
+      - name: Ensure internet permission and app label
+        run: |
+          MANIFEST=android/app/src/main/AndroidManifest.xml
+          if ! grep -q "android.permission.INTERNET" "$MANIFEST"; then
+            sed -i 's#<manifest xmlns:android="http://schemas.android.com/apk/res/android">#<manifest xmlns:android="http://schemas.android.com/apk/res/android">\n    <uses-permission android:name="android.permission.INTERNET" />#' "$MANIFEST"
+          fi
+          sed -i 's#android:label="[^"]*"#android:label="Streamify"#' "$MANIFEST"
+
+      - name: Get dependencies
+        run: flutter pub get
+
+      - name: Build release APK
+        run: flutter build apk --release
+
+      - name: Upload APK as build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: streamify-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+
+      - name: Create GitHub Release with APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Streamify v1.0 (build ${{ github.run_number }})
+          files: build/app/outputs/flutter-apk/app-release.apk
+          body: |
+            Ready-to-install Streamify APK. Download `app-release.apk` below,
+            open it on your Android phone, allow "install from unknown sources"
+            if asked, and install. Real streaming audio plays immediately.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
