@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../data/sample_songs.dart';
+import '../models/song.dart';
 import '../services/audio_player_service.dart';
 import '../widgets/song_tile.dart';
 
@@ -17,8 +18,8 @@ class _SearchScreenState extends State<SearchScreen> {
   @override
   Widget build(BuildContext context) {
     final player = context.read<AudioPlayerService>();
-    final results = _query.isEmpty
-        ? <dynamic>[]
+    final Iterable<Song> results = _query.isEmpty
+        ? const <Song>[]
         : sampleSongs.where((s) =>
             s.title.toLowerCase().contains(_query.toLowerCase()) ||
             s.artist.toLowerCase().contains(_query.toLowerCase()));
