@@ -11,8 +11,13 @@ dependencies:
     sdk: flutter
   cupertino_icons: ^1.0.8
   just_audio: ^0.9.40
+  just_audio_background: 0.0.1-beta.13
   provider: ^6.1.2
   cached_network_image: ^3.4.1
+  on_audio_query: ^2.9.0
+  permission_handler: ^11.3.1
+  shared_preferences: ^2.3.3
+  share_plus: ^10.1.2
 
 dev_dependencies:
   flutter_test:

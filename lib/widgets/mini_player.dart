@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import '../services/audio_player_service.dart';
 import '../theme/app_theme.dart';
 import '../screens/now_playing_screen.dart';
+import 'song_artwork.dart';
 
 class MiniPlayer extends StatelessWidget {
   const MiniPlayer({super.key});
@@ -25,7 +25,7 @@ class MiniPlayer extends StatelessWidget {
         );
       },
       child: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: AppColors.surfaceLight,
           border: Border(top: BorderSide(color: Colors.black26, width: 0.5)),
         ),
@@ -42,15 +42,7 @@ class MiniPlayer extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               child: Row(
                 children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(4),
-                    child: CachedNetworkImage(
-                      imageUrl: song.artworkUrl,
-                      width: 42,
-                      height: 42,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
+                  SongArtwork(song: song, size: 42),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Column(

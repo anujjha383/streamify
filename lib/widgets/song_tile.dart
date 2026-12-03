@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import '../models/song.dart';
 import '../theme/app_theme.dart';
+import 'song_artwork.dart';
 
 class SongTile extends StatelessWidget {
   final Song song;
   final int? index;
   final VoidCallback onTap;
+  final VoidCallback? onLongPress;
   final bool trailingLiked;
 
   const SongTile({
@@ -15,6 +16,7 @@ class SongTile extends StatelessWidget {
     required this.onTap,
     this.index,
     this.trailingLiked = false,
+    this.onLongPress,
   });
 
   @override
@@ -25,29 +27,22 @@ class SongTile extends StatelessWidget {
           ? SizedBox(
               width: 36,
               child: Text('${index! + 1}',
-                  style: const TextStyle(color: AppColors.textSecondary)),
+                  style: TextStyle(color: AppColors.textSecondary)),
             )
-          : ClipRRect(
-              borderRadius: BorderRadius.circular(4),
-              child: CachedNetworkImage(
-                imageUrl: song.artworkUrl,
-                width: 48,
-                height: 48,
-                fit: BoxFit.cover,
-              ),
-            ),
+          : SongArtwork(song: song, size: 48),
       title: Text(song.title,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w500)),
+          style: TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w500)),
       subtitle: Text(song.artist,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: const TextStyle(color: AppColors.textSecondary)),
+          style: TextStyle(color: AppColors.textSecondary)),
       trailing: trailingLiked
           ? const Icon(Icons.favorite, color: AppColors.accent, size: 20)
           : null,
       onTap: onTap,
+      onLongPress: onLongPress,
     );
   }
 }

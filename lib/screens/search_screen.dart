@@ -3,7 +3,10 @@ import 'package:provider/provider.dart';
 import '../data/sample_songs.dart';
 import '../models/song.dart';
 import '../services/audio_player_service.dart';
+import '../services/library_service.dart';
+import '../theme/app_theme.dart';
 import '../widgets/song_tile.dart';
+import '../widgets/add_to_playlist_sheet.dart';
 
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key});
@@ -18,11 +21,15 @@ class _SearchScreenState extends State<SearchScreen> {
   @override
   Widget build(BuildContext context) {
     final player = context.read<AudioPlayerService>();
-    final Iterable<Song> results = _query.isEmpty
-        ? const <Song>[]
-        : sampleSongs.where((s) =>
-            s.title.toLowerCase().contains(_query.toLowerCase()) ||
-            s.artist.toLowerCase().contains(_query.toLowerCase()));
+    final localSongs = context.watch<LibraryService>().localSongs;
+    final catalog = <Song>[...sampleSongs, ...localSongs];
+    final results = _query.isEmpty
+        ? <Song>[]
+        : catalog
+            .where((s) =>
+                s.title.toLowerCase().contains(_query.toLowerCase()) ||
+                s.artist.toLowerCase().contains(_query.toLowerCase()))
+            .toList();
 
     return SafeArea(
       bottom: false,
@@ -31,9 +38,9 @@ class _SearchScreenState extends State<SearchScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Search',
+            Text('Search',
                 style: TextStyle(
-                    color: Colors.white,
+                    color: AppColors.textPrimary,
                     fontSize: 24,
                     fontWeight: FontWeight.bold)),
             const SizedBox(height: 16),
@@ -72,8 +79,10 @@ class _SearchScreenState extends State<SearchScreen> {
                       children: results
                           .map((song) => SongTile(
                                 song: song,
-                                onTap: () => player.playSingle(song,
-                                    context: sampleSongs),
+                                onTap: () =>
+                                    player.playSingle(song, context: results),
+                                onLongPress: () =>
+                                    showAddToPlaylistSheet(context, song),
                               ))
                           .toList(),
                     ),

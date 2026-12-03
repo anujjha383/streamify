@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import '../services/audio_player_service.dart';
 import '../theme/app_theme.dart';
+import '../widgets/song_artwork.dart';
+import 'queue_screen.dart';
+import 'more_sheet.dart';
 
 class NowPlayingScreen extends StatelessWidget {
   const NowPlayingScreen({super.key});
@@ -43,17 +45,26 @@ class NowPlayingScreen extends StatelessWidget {
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
                           letterSpacing: 1)),
-                  const SizedBox(width: 48),
+                  Row(
+                    children: [
+                      IconButton(
+                        icon: const Icon(Icons.more_horiz, color: Colors.white),
+                        onPressed: () => showMoreSheet(context),
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.queue_music, color: Colors.white),
+                        onPressed: () => Navigator.of(context).push(
+                            MaterialPageRoute(builder: (_) => const QueueScreen())),
+                      ),
+                    ],
+                  ),
                 ],
               ),
               const Spacer(),
-              ClipRRect(
+              SongArtwork(
+                song: song,
+                size: MediaQuery.of(context).size.width - 48,
                 borderRadius: BorderRadius.circular(8),
-                child: CachedNetworkImage(
-                  imageUrl: song.artworkUrl,
-                  width: double.infinity,
-                  fit: BoxFit.cover,
-                ),
               ),
               const Spacer(),
               Row(

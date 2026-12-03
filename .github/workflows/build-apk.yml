@@ -35,13 +35,8 @@ jobs:
             flutter create --platforms=android --org com.anuj --project-name streamify .
           fi
 
-      - name: Ensure internet permission and app label
-        run: |
-          MANIFEST=android/app/src/main/AndroidManifest.xml
-          if ! grep -q "android.permission.INTERNET" "$MANIFEST"; then
-            sed -i 's#<manifest xmlns:android="http://schemas.android.com/apk/res/android">#<manifest xmlns:android="http://schemas.android.com/apk/res/android">\n    <uses-permission android:name="android.permission.INTERNET" />#' "$MANIFEST"
-          fi
-          sed -i 's#android:label="[^"]*"#android:label="Streamify"#' "$MANIFEST"
+      - name: Patch Android project (permissions, background audio service, equalizer bridge)
+        run: python3 tool/patch_android.py
 
       - name: Get dependencies
         run: flutter pub get
