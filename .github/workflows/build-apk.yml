@@ -42,6 +42,7 @@ jobs:
         run: |
           mkdir -p ~/.gradle/init.d
           cat > ~/.gradle/init.d/namespace-fix.gradle <<'EOF'
+          import org.gradle.api.JavaVersion
           // Legacy plugins (e.g. on_audio_query_android) predate AGP 8's
           // mandatory namespace; derive it from their manifest package.
           // Also align each module's Kotlin jvmTarget with its Java target
@@ -59,8 +60,8 @@ jobs:
                       androidExt.namespace = pkg ?: "com.example.${project.name.replace('-', '_')}"
                   }
                   if (androidExt != null) {
-                      androidExt.compileOptions.sourceCompatibility = org.gradle.api.JavaVersion.VERSION_17
-                      androidExt.compileOptions.targetCompatibility = org.gradle.api.JavaVersion.VERSION_17
+                      androidExt.compileOptions.sourceCompatibility = JavaVersion.VERSION_17
+                      androidExt.compileOptions.targetCompatibility = JavaVersion.VERSION_17
                       project.tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
                           kotlinOptions.jvmTarget = '17'
                       }
