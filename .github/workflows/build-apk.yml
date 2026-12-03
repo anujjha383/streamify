@@ -40,11 +40,11 @@ jobs:
 
       - name: Fix namespace for legacy plugins (on_audio_query_android predates AGP 8)
         run: |
-          cat >> android/build.gradle <<'EOF'
-
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/namespace-fix.gradle <<'EOF'
           // Legacy plugins (e.g. on_audio_query_android) predate AGP 8's
           // mandatory namespace; derive it from their manifest package.
-          subprojects {
+          allprojects {
               afterEvaluate { project ->
                   def androidExt = project.extensions.findByName('android')
                   if (androidExt != null && androidExt.namespace == null) {
