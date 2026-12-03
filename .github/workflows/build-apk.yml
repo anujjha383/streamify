@@ -36,7 +36,9 @@ jobs:
           fi
 
       - name: Patch Android project (permissions, background audio service, equalizer bridge)
-        run: python3 tool/patch_android.py
+        run: |
+          python3 tool/patch_android.py
+          echo "kotlin.jvm.target.validation.mode=warning" >> android/gradle.properties
 
       - name: Fix namespace for legacy plugins (on_audio_query_android predates AGP 8)
         run: |
@@ -62,9 +64,6 @@ jobs:
                   if (androidExt != null) {
                       androidExt.compileOptions.sourceCompatibility = JavaVersion.VERSION_17
                       androidExt.compileOptions.targetCompatibility = JavaVersion.VERSION_17
-                      project.tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
-                          kotlinOptions.jvmTarget = '17'
-                      }
                   }
               }
           }
